@@ -161,7 +161,7 @@ class CTagger(
 
         menuItem = JMenuItem("Change schema version")
         menuItem.addActionListener {
-            val schemaList = java.net.URL("https://api.github.com/repos/hed-standard/hed-specification/contents/hedxml").readText()
+            val schemaList = java.net.URL("https://api.github.com/repos/hed-standard/hed-schemas/contents/standard_schema/hedxml").readText()
             val sType = object : TypeToken<Array<SchemaListObject>>() { }.type
             val listObject: Array<SchemaListObject> = Gson().fromJson(schemaList, sType)
             val hedVersions =mutableListOf<String>()
@@ -386,7 +386,7 @@ class CTagger(
      * @param version   Version of the schema
      */
     private fun getHedXmlModel(version: String = "HEDLatest") {
-        val schemaLink = java.net.URL("https://raw.githubusercontent.com/hed-standard/hed-specification/master/hedxml/${version}.xml")
+        val schemaLink = java.net.URL("https://raw.githubusercontent.com/hed-standard/hed-schemas/main/standard_schema/hedxml/${version}.xml")
         val xmlData = schemaLink.readText()
         val hedXmlModel: HedXmlModel
         try {
